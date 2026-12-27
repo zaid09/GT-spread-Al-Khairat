@@ -1,8 +1,10 @@
 <!DOCTYPE html>
+<!-- © 2026 قسم التشغيل (Operations Department): عامر، زيد، عبد الله (Amer, Zaid, Abdullah). جميع الحقوق محفوظة. All rights reserved. -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Operations Department: Amer, Zaid, Abdullah">
 <title>غرف الاحتراق والمتحسسات (Exhaust Spread)</title>
 <meta name="claude:search" content="Arabic tool for a 9E gas turbine: photograph the exhaust temperature screen, read its 24 thermocouples on the device without internet, see the three highest and three lowest, compute spreads 1, 2 and 3 against the allowable spread, set aside a faulty sensor, and see which of the 14 combustion chambers the cold spot points to at the chosen load. Deep plum ground, a ring dial, private saved log. Also: swirl angle chart, GT spread tool.">
 <meta name="robots" content="noindex">
@@ -111,6 +113,8 @@ details{border:0}.foot{background:rgba(29,8,40,.82);border-radius:12px;padding:1
 @media(max-width:480px){.sp{gap:10px}.sum{gap:8px}.sum li{padding:8px 6px;gap:8px}.sum b{min-width:48px;height:48px;font-size:26px}.sum span{font-size:20px}}
 @media(max-width:899px){main{gap:12px;padding-top:10px}.top,.under{gap:12px}header{padding:8px 16px}#msg{padding:10px 16px}.loadbox,details{padding:12px}#bar>*{padding:8px 4px;font-size:15px}}
 .tens{direction:ltr;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}.tens button{padding:6px 0;min-height:44px;font-size:17px}
+#own{background:rgba(29,8,40,.94);border-radius:18px;padding:14px 16px;display:grid;gap:12px;text-align:center;line-height:1.6;font-size:15px;color:var(--soft)}#own p{margin:0}#own b{color:var(--hot);font-size:18px}@media(min-width:900px){#own{grid-template-columns:1fr 1fr}}
+.ab{line-height:1.8;font-size:16px}.ab p{margin:0 0 10px;color:var(--ink);font-size:16px}.ab ul{margin:0 0 10px;padding-inline-start:22px}.ab li{margin-bottom:6px}.ab b{color:var(--hot)}.ab[lang=en]{border-top:1px solid var(--lift);margin-top:14px;padding-top:14px}@media(min-width:900px){.abs{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.ab[lang=en]{border-top:0;margin-top:0;padding-top:0}}
 </style>
 </head>
 <body>
@@ -118,7 +122,7 @@ details{border:0}.foot{background:rgba(29,8,40,.82);border-radius:12px;padding:1
 <noscript><p class="warnbox">هذا العارض لا يشغّل البرنامج. افتح الملف بمتصفح Chrome.</p></noscript>
 <p class="warnbox" id="wv" hidden>أنت داخل عارض ملفات لا يفتح الكاميرا ولا الصور. اضغط مطوّلاً على الملف، ثم «فتح باستخدام»، ثم Chrome.</p>
 <header>
- <div><h1>غرف الاحتراق والمتحسسات <span class="n">(Exhaust Spread)</span></h1><p id="src"></p></div>
+ <div><h1>غرف الاحتراق والمتحسسات <span class="n">(Exhaust Spread)</span></h1><p id="clock" class="n" hidden></p><p id="src"></p></div>
  <div class="acts"><button class="main live" data-do="cam">افتح الكاميرا</button><label class="btn main touch">افتح الكاميرا<input type="file" accept="image/*" capture="environment" aria-label="افتح الكاميرا"></label><label class="btn">ارفع صورة<input type="file" accept="image/*" aria-label="ارفع صورة"></label><button data-do="save">احفظ القراءة</button></div>
 </header>
 <div id="msg" role="status" hidden><span></span> <button id="cancel" hidden>إيقاف</button></div>
@@ -157,13 +161,39 @@ details{border:0}.foot{background:rgba(29,8,40,.82);border-radius:12px;padding:1
  </div>
  <h2>قيمة كل غرفة</h2>
  <div id="cells"></div>
- <h2>سجل الوحدة <span id="hu" class="n"></span></h2>
+ <h2>سجل القراءات <span id="hu" class="n"></span></h2>
  <div id="hist">
  <div class="side"><p id="trend"></p><div id="votes"></div></div>
  <div class="side"><div id="log"></div><button id="undel" hidden>إرجاع القراءة المحذوفة</button></div>
  </div>
 </details>
 <p class="foot">أداة مساعدة لتوربين 9E. قرار التشغيل يبقى لنظام التحكم وتعليمات الشركة المصنّعة.</p>
+<details id="about">
+ <summary>من نحن <span class="n">(About us)</span></summary>
+ <div class="abs"><div class="ab"><p>نحن مجموعة من مهندسي <b>قسم التشغيل</b> في <b>محطة كهرباء الخيرات الغازية</b>.</p>
+<p>من واقع عملنا اليومي وخبرتنا العملية المتراكمة، ولحاجة الموقع إلى وسيلة سريعة وواضحة لمتابعة حرارة العادم، أنتجنا هذا النموذج.</p>
+<p><b>يساعد النموذج على:</b></p>
+<ul>
+<li>تتبّع مسار الحرارة من غرف الاحتراق إلى متحسسات العادم.</li>
+<li>تحديد غرف الاحتراق المؤثرة في السبريد <span class="n">(Spread)</span>.</li>
+<li>تعيين الصمامات اللارجوعية <span class="n">(Check Valves)</span> التابعة لهذه الغرف، والتي قد تؤثر في عملية الاحتراق.</li>
+<li>تحديد موضع المشكلة، لتتولى الأقسام المختصة فحصها ومعالجتها.</li>
+</ul>
+<p>غايتنا أن تصل المعلومة الصحيحة إلى المشغّل بسرعة، وأن تبدأ المعالجة من المكان الصحيح.</p>
+<p><b>فريق العمل:</b> عامر، زيد، عبد الله</p></div>
+ <div class="ab" lang="en" dir="ltr"><p>We are a group of engineers in the <b>Operations Department</b> at <b>Al-Khairat Gas Power Plant</b>.</p>
+<p>We built this tool from our daily work, our accumulated field experience and the site's need for a quick, clear way to follow exhaust temperatures.</p>
+<p><b>It helps to:</b></p>
+<ul>
+<li>Trace the path of heat from the combustion chambers to the exhaust thermocouples.</li>
+<li>Identify the chambers that affect the spread.</li>
+<li>Point to the check valves of those chambers, which may affect combustion.</li>
+<li>Locate the problem, so that the specialist departments can inspect and correct it.</li>
+</ul>
+<p>Our aim is to give the operator the right information quickly, so that the repair starts in the right place.</p>
+<p><b>Team:</b> Amer, Zaid, Abdullah</p></div></div>
+</details>
+<footer id="own"><p>© <span class="n">2026</span> <b>قسم التشغيل</b><br>تصميم وتطوير: عامر، زيد، عبد الله<br>جميع الحقوق محفوظة</p><p lang="en" dir="ltr">© 2026 <b>Operations Department</b><br>Designed and developed by Amer, Zaid, Abdullah<br>All rights reserved</p></footer>
 </main>
 <div id="bar"><label class="btn">ارفع صورة<input type="file" accept="image/*" aria-label="ارفع صورة"></label><button class="main live" data-do="cam">افتح الكاميرا</button><label class="btn main touch">افتح الكاميرا<input type="file" accept="image/*" capture="environment" aria-label="افتح الكاميرا"></label><button data-do="save">احفظ</button></div>
 <dialog id="cam"><video playsinline muted autoplay></video><p>قرّب حتى تملأ شاشة درجات الحرارة الإطار، وتجنّب الانعكاس.</p><div class="row"><button class="main" id="snap">التقط</button><button id="camx">إغلاق</button></div></dialog>
@@ -502,8 +532,8 @@ const fix=t=>String(t||'').replace(/\(((?:Allowable )?Spread(?: \d)?)\)/g,'(\u20
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const UNITS=range(10).map(i=>'GT'+(34+i)); // GT35 إلى GT44
 
-const FIRST={v:Array(24).fill(null),allow:null,cdt:null,scr:null,unit:'GT35',time:'',mw:90,mwOk:false,ex:{},thr:60,unsure:[]};
-let R={...FIRST,...store.get('gt-now')};R.mw=Math.round(R.mw);let sel=0,A,cur=swirl(R.mw),raf=0,undo=[],logs=store.get('gt-log')||[],db=null,uid=null,ask=null,ctl=null,gone=null,ledit=false;
+const FIRST={v:Array(24).fill(null),allow:null,cdt:null,scr:null,unit:'',time:'',mw:90,mwOk:false,ex:{},thr:60,unsure:[]};
+let R={...FIRST,...store.get('gt-now')};R.mw=Math.round(R.mw);if(!R.unitSet)R.unit='';/* الوحدة لا تُكتب إلا إذا اختارها المشغل */let sel=0,A,cur=swirl(R.mw),raf=0,undo=[],logs=store.get('gt-log')||[],db=null,uid=null,ask=null,ctl=null,gone=null,ledit=false;
 
 const pos=(a,r)=>{a*=Math.PI/180;return[300-r*Math.sin(a),300-r*Math.cos(a)]};
 dial.innerHTML='<circle cx="300" cy="300" r="364" fill="#1d0828" fill-opacity=".95"/>'+
@@ -516,7 +546,7 @@ const T=[...dial.querySelectorAll('.t')],C=[...dial.querySelectorAll('.c')],K=[.
 const set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
 $('cells').innerHTML=range(NC).map(k=>`<button data-k="${k}"><b>${k}</b><span></span></button>`).join('');
 $('grid').innerHTML=range(NT).map(n=>`<div class="cell"><button data-n="${n}" aria-label="استبعاد أو إرجاع المتحسس ${n}">${n}<span></span></button><input id="tc${n}" data-n="${n}" inputmode="decimal" autocomplete="off" aria-label="قراءة المتحسس ${n}"></div>`).join('');
-$('unit').innerHTML=UNITS.map(u=>`<option>${u}</option>`).join('');
+$('unit').innerHTML='<option value="">بدون رقم</option>'+UNITS.map(u=>`<option>${u}</option>`).join('');
 const cells=[...$('cells').children],grid=[...$('grid').children];
 
 function draw(s){
@@ -544,7 +574,7 @@ function verify(){ // مقارنة ما قرأناه بما تعرضه الشا�
 }
 function render(){
  A=analyse(R);const{sp,allow}=A,lim=A.bias?A.norm:allow,q=sp&&lim?sp.s[0]/lim:null,L=A.bias?'المعتاد':'المسموح';
- $('src').textContent=sp?[R.unit,R.time].filter(Boolean).join(' · '):ctl?'':'صوّر الشاشة أو ارفع صورتها.';$('spr').hidden=!sp;
+ $('src').textContent=sp?'':ctl?'':'صوّر الشاشة أو ارفع صورتها.';$('src').hidden=!$('src').textContent;$('spr').hidden=!sp;
  const v=$('verdict');v.className=q==null||A.off?'':q>1?'bad':q>.8?'mid':'';
  v.textContent=fix(!sp?'':A.off?'السبريد (Spread): الوحدة خارج العمل':q==null?`السبريد الأول (Spread 1): ${f1(sp.s[0])} °C`:q>1?`السبريد (Spread) تجاوز ${L} بـ ${f1(sp.s[0]-lim)} °C`:q>.8?`السبريد (Spread) قريب من الحد: ${Math.round(q*100)}% من ${L}`:`السبريد (Spread) ضمن ${L}: ${Math.round(q*100)}% من الحد`);
  const card=(q,x)=>`<li>${A.off?'':`<b>${facing(q.n,A.s).join('/')}</b>`}<div><span class="n">${f1(q.t)}</span><small>متحسس ${q.n}<br>${x}</small></div></li>`,less=q=>`الفرق ${f1(sp.ref.t-q.t)}`;
@@ -570,7 +600,7 @@ function render(){
   g.style.borderBottomColor=o||d==null?'':heat(d);g.firstChild.lastChild.textContent=o?'مستبعد':d==null?'':sg(d)});
  for(const k of['allow','cdt','thr'])if(document.activeElement!==$(k))$(k).value=R[k]??'';
  $('allow').placeholder=R.allow==null&&allow?f1(allow):'';
- $('unit').value=R.unit;$('undo').disabled=!undo.length;
+ $('unit').value=R.unit||'';$('undo').disabled=!undo.length;
  cells.forEach((b,i)=>{const k=i+1,r=A.rooms[i],[bb,sn]=b.children;
   bb.style.background=A.cold.includes(k)?'var(--cold)':A.hot.includes(k)?'var(--red)':'#b79cc6';
   sn.textContent=r.t==null?'–':f1(r.t)+' °C';
@@ -584,21 +614,22 @@ function facts(){
 }
 
 /* السجل */
-const mine=()=>logs.filter(r=>r.unit===R.unit).sort((a,b)=>b.at-a.at);
+const mine=()=>logs.filter(r=>!R.unit||r.unit===R.unit).sort((a,b)=>b.at-a.at);
 function history(){
- const L=mine();$('hu').textContent=R.unit;
+ const L=mine();$('hu').textContent=R.unit||'';
  const an=L.map(r=>({r,a:analyse(r)})).filter(x=>x.a.sp),vote=range(NC).map(k=>an.filter(x=>x.a.cold.includes(k)).length),m=Math.max(1,...vote);
- $('votes').hidden=!an.length;
+ $('votes').hidden=!an.length||!R.unit;
  $('votes').innerHTML=vote.map((n,i)=>`<div><i style="height:${n/m*95}px"></i>${i+1}</div>`).join('');
  let t='احفظ قراءات على أحمال مختلفة. إذا بقيت الغرفة نفسها باردة فالمشكلة في الغرفة، وإذا بقي المتحسس نفسه بارداً فالمشكلة في المتحسس.';
- if(an.length>=3){
+ if(!R.unit)t='هذه كل القراءات المحفوظة. لمتابعة وحدة معيّنة، اختر رقمها من خانة الوحدة قبل الحفظ.';
+ else if(an.length>=3){
   const ss=an.map(x=>x.a.s),turn=Math.max(...ss)-Math.min(...ss),tc=range(NT).filter(n=>an.every(x=>x.a.sp.low.some(l=>l.n===n))),top=vote.flatMap((n,i)=>n===Math.max(...vote)?[i+1]:[]);
   t=`الأعمدة: كم مرة ظهرت كل غرفة باردة في ${an.length} قراءات. الأكثر تكراراً: ${join(top)} (${Math.max(...vote)} من ${an.length}).`;
   t+=turn<25?' الأحمال متقاربة، فأضف قراءة على حمل أبعد للتمييز بين الغرفة والمتحسس.':tc.length?` المتحسس ${join(tc)} بقي بارداً رغم دوران الغازات ${Math.round(turn)}°، فالشك فيه هو أكبر من الغرفة.`:'';
  }
  $('trend').textContent=fix(t);
  $('log').replaceChildren(...L.slice(0,60).map(r=>{const a=analyse(r),d=document.createElement('div'),s=document.createElement('span'),sm=document.createElement('small');
-  s.textContent=fix(`${Math.round(r.mw)} MW، سبريد (Spread) ${a.sp?f1(a.sp.s[0])+' °C':'–'}`);sm.textContent=`${r.time||new Date(r.at).toLocaleString('en-GB')} · الغرف ${join(a.cold)}`;s.append(sm);
+  s.textContent=fix(`${Math.round(r.mw)} MW، سبريد (Spread) ${a.sp?f1(a.sp.s[0])+' °C':'–'}`);sm.textContent=`${r.unit?r.unit+' · ':''}${r.time||new Date(r.at).toLocaleString('en-GB')} · الغرف ${join(a.cold)}`;s.append(sm);
   const o=document.createElement('button'),x=document.createElement('button');o.textContent='فتح';x.textContent='حذف';
   o.onclick=()=>{keep();const{id,at,...rest}=r;load(structuredClone(rest));scrollTo({top:0,behavior:'smooth'})};
   x.onclick=()=>{gone=r;drop(r.id);$('undel').hidden=false};d.append(s,o,x);return d}));
@@ -619,8 +650,12 @@ async function save(){
  if(!A.sp)return say('لا توجد قراءات كافية للحفظ.',1);
  if(!R.mwOk&&!A.off){say('أكّد الحمل أولاً، لأن السجل يعتمد عليه.',1);$('lbox').scrollIntoView({block:'center'});return}
  const at=Date.now(),{unsure,...r}=structuredClone(R);
- put({...r,at,id:'r'+at});say(`حُفظت قراءة ${R.unit} عند ${R.mw} MW على هذا الجهاز${db&&navigator.onLine?' وفي حسابك':''}.`);
+ put({...r,at,id:'r'+at});say(`حُفظت القراءة${R.unit?' للوحدة '+R.unit:''} عند ${R.mw} MW على هذا الجهاز${db&&navigator.onLine?' وفي حسابك':''}.`);
 }
+
+/* الوقت الحالي تحت العنوان: يتحدث دائماً مع الإنترنت، ويختفي بدونه */
+const clock=()=>{const c=$('clock'),on=navigator.onLine;c.hidden=!on;if(on){const t=stamp(Date.now());if(c.textContent!==t)c.textContent=t}};
+setInterval(clock,1000);addEventListener('online',clock);addEventListener('offline',clock);document.addEventListener('visibilitychange',clock);
 
 /* الحالة */
 function say(t,warn,busy){const m=$('msg');m.hidden=!t;m.className=warn?'warn':'';m.firstChild.textContent=fix(t);$('cancel').hidden=!busy;if(t&&warn)m.scrollIntoView({block:'nearest'})}
@@ -645,12 +680,12 @@ grid.forEach((g,i)=>{const n=i+1;
  g.lastChild.onblur=()=>{if(undo[undo.length-1]===JSON.stringify(R))undo.pop();render()}});
 for(const k of['allow','cdt'])$(k).oninput=e=>{R[k]=num(e.target.value);render()};
 $('thr').oninput=e=>{const x=num(e.target.value);if(x>0){R.thr=x;render()}};
-$('unit').onchange=e=>{R.unit=e.target.value;render()};
+$('unit').onchange=e=>{R.unit=e.target.value;R.unitSet=!!R.unit;render()};
 $('undo').onclick=()=>{if(undo.length){R=JSON.parse(undo.pop());go(R.mw,true)}};
-$('clear').onclick=()=>{keep();load({v:Array(NT).fill(null),unit:R.unit,time:'',mw:R.mw,mwOk:false,thr:R.thr,ex:{}});photo(null)};
+$('clear').onclick=()=>{keep();load({v:Array(NT).fill(null),unit:'',time:'',mw:R.mw,mwOk:false,thr:R.thr,ex:{}});photo(null)};
 
 /* التقرير */
-const report=()=>[`تقرير السبريد (Spread) ${R.unit} ${R.time||''}`,`الحمل: ${R.mw} MW${R.mwOk?'':' (غير مؤكد)'}، زاوية الدوران ${Math.round(A.s)}°`,...A.sp.s.map((x,i)=>`سبريد ${i+1} (Spread ${i+1}): ${f1(x)} °C`),`المسموح (Allowable Spread): ${f1(A.allow)} °C`,`متوسط العادم: ${f1(A.mean)} °C`,...[['أعلى 3 متحسسات',A.sp.hi],['أقل 3 متحسسات',A.sp.low],...(A.sp.more.length?[[`متحسسات أخرى بفرق ${MORE} °C فأكثر`,A.sp.more]]:[])].map(([t,L])=>`${t}: ${L.map(x=>`${x.n} = ${f1(x.t)} (غرفة ${facing(x.n,A.s).join('/')})`).join('، ')}`),`الغرف المؤثرة: ${join(A.cold)}`,`المستبعد: ${join(A.out)||'لا يوجد'}`].join('\n');
+const report=()=>[['تقرير السبريد (Spread)',R.unit,R.time].filter(Boolean).join(' '),`الحمل: ${R.mw} MW${R.mwOk?'':' (غير مؤكد)'}، زاوية الدوران ${Math.round(A.s)}°`,...A.sp.s.map((x,i)=>`سبريد ${i+1} (Spread ${i+1}): ${f1(x)} °C`),`المسموح (Allowable Spread): ${f1(A.allow)} °C`,`متوسط العادم: ${f1(A.mean)} °C`,...[['أعلى 3 متحسسات',A.sp.hi],['أقل 3 متحسسات',A.sp.low],...(A.sp.more.length?[[`متحسسات أخرى بفرق ${MORE} °C فأكثر`,A.sp.more]]:[])].map(([t,L])=>`${t}: ${L.map(x=>`${x.n} = ${f1(x.t)} (غرفة ${facing(x.n,A.s).join('/')})`).join('، ')}`),`الغرف المؤثرة: ${join(A.cold)}`,`المستبعد: ${join(A.out)||'لا يوجد'}`,'© 2026 قسم التشغيل (Operations Department): عامر، زيد، عبد الله'].join('\n');
 $('copy').onclick=async()=>{if(!A.sp)return;try{await navigator.clipboard.writeText(report());say('نُسخ التقرير. الصقه في أي محادثة أو بريد.')}catch{say('المتصفح منع النسخ.',1)}};
 $('csv').onclick=async()=>{
  if(!logs.length)return say('السجل فارغ. احفظ قراءة أولاً.',1);
@@ -711,19 +746,18 @@ async function take(file){
  let bmp;try{bmp=shrink(trim(await createImageBitmap(file)),4600)}catch{ctl=null;return say('تعذّر فتح الصورة. استخدم JPG أو PNG.',1)}
  if(!live())return;
  // نمسح القراءة السابقة حالاً حتى لا تختلط مع الصورة الجديدة
- keep();photo(file);scrollTo({top:0});apply({v:Array(NT).fill(null),unit:R.unit,time:stamp(file.lastModified)});say('أقرأ أرقام الشاشة على جهازك…',0,1);
+ keep();photo(file);scrollTo({top:0});apply({v:Array(NT).fill(null),unit:'',time:stamp(file.lastModified)});say('أقرأ أرقام الشاشة على جهازك…',0,1);
  const end=()=>{if(ctl===me){ctl=null;$('cancel').hidden=true}};
  let r=null;try{
   const fr=await frame(bmp,live,late),c=fr?.c,up=fr?.src||bmp,good=q=>q?(q.close?100:0)+q.v.filter(x=>x!=null).length-q.unsure.length/2:-1;
   if(c){const full=gray(c); // الصورة الكبيرة: نبدأ بنسخة مصغّرة (أنقى وأسرع)، ثم الكاملة إن لم تتطابق
    for(const s of c.width>1750?[gray(shrink(c,1400)),full]:[full]){if(!live()||r?.close||r&&late())break;const q=await Reader.read(s,live,colors(c),[2100,2600,3100],late,full.cut);if(good(q)>good(r))r=q}}
   if(live()&&!r?.close&&!(r&&late())){const q=await Reader.read(gray(up),live,colors(up),undefined,late);if(good(q)>good(r)){if(q&&r)q.unit??=r.unit;r=q}}
-  if(r&&!r.unit)r.unit=Reader.unit(colors(up),gray(up).cut)
  }catch(e){console.error(e)}
  if(!live()){if(ctl===me){end();say('أُوقفت القراءة.')}return}
  const tail=()=>A.off||R.mwOk?'':r?.mw!=null?` قيمة الحمل ${R.mw} MW غير واضحة في الصورة، فأكّدها.`:' الحمل غير ظاهر في الصورة، فحدّده بزر + أو −.';
- if(r&&r.v.some(x=>x!=null)){const{v,unsure,scr,allow,cdt,mw,mwSure,red,unit}=r;apply({v,unsure,scr,allow,cdt,mw:mw==null?null:Math.round(mw),mwOk:!!(mwSure&&r.close),red,unit:unit||R.unit,time:stamp(file.lastModified)})}
- if(r?.close){end();$('edit').open=false;if(r.ok)photo(null);say(`تمت القراءة وتطابقت مع الشاشة.${r.ok?'':` المتحسسات ${join(r.unsure)} مشوشة قليلاً ولا تغيّر السبريد (Spread).`}${tail()}${r.unit?'':` تأكد أن الوحدة ${R.unit}.`}${r.red.length?` المتحسس ${join(r.red)} عموده أحمر فاستُبعد.`:''}`);return askLoad()}
+ if(r&&r.v.some(x=>x!=null)){const{v,unsure,scr,allow,cdt,mw,mwSure,red}=r;apply({v,unsure,scr,allow,cdt,mw:mw==null?null:Math.round(mw),mwOk:!!(mwSure&&r.close),red,unit:'',time:stamp(file.lastModified)})}
+ if(r?.close){end();$('edit').open=false;if(r.ok)photo(null);say(`تمت القراءة وتطابقت مع الشاشة.${r.ok?'':` المتحسسات ${join(r.unsure)} مشوشة قليلاً ولا تغيّر السبريد (Spread).`}${tail()}${r.red.length?` المتحسس ${join(r.red)} عموده أحمر فاستُبعد.`:''}`);return askLoad()}
  // لم يتحقق التطابق: نستعين بـ Claude إن وُجد إنترنت
  const lim=ask&&navigator.onLine&&await ask.limits().catch(()=>null);
  const partial=()=>{const n=R.v.filter(x=>x!=null).length;return n?`القراءة غير مؤكدة: قُرئ ${n} من 24 ولم تكتمل المطابقة مع الشاشة. راجعها مع الصورة${R.unsure.length?`، خصوصاً المتحسسات ${join(R.unsure)}`:''}.`:'لم أجد جدول القراءات في الصورة. صوّر شاشة Exhaust Temperatures كاملة وعن قرب، أو أدخل الأرقام يدوياً.'};
@@ -733,7 +767,7 @@ async function take(file){
   const j=await ask.json(PROMPT,{images:await tiles(bmp,lim.images.maxCount),signal:me.signal});if(!live())return;
   if(!Array.isArray(j?.readings)||j.readings.length!==NT)return say(partial(),1);
   const v=j.readings.map(num),miss=range(NT).filter(n=>v[n-1]==null);
-  apply({v,allow:num(j.allowable),cdt:num(j.cdt),scr:{s1:num(j.s1),s2:num(j.s2),s3:num(j.s3),mean:num(j.mean)},red:(Array.isArray(j.red)?j.red:[]).map(Number).filter(n=>n>=1&&n<=NT),unit:UNITS.includes(j.unit)?j.unit:R.unit,time:String(j.time||stamp(file.lastModified)).slice(0,20),mw:num(j.load_mw)==null?null:Math.round(num(j.load_mw)),unsure:[...new Set([...(Array.isArray(j.unsure)?j.unsure.map(Number):[]),...miss])]});
+  apply({v,allow:num(j.allowable),cdt:num(j.cdt),scr:{s1:num(j.s1),s2:num(j.s2),s3:num(j.s3),mean:num(j.mean)},red:(Array.isArray(j.red)?j.red:[]).map(Number).filter(n=>n>=1&&n<=NT),unit:'',time:String(j.time||stamp(file.lastModified)).slice(0,20),mw:num(j.load_mw)==null?null:Math.round(num(j.load_mw)),unsure:[...new Set([...(Array.isArray(j.unsure)?j.unsure.map(Number):[]),...miss])]});
   const c=verify(),u=R.unsure;
   if(miss.length)say(`لم تُقرأ المتحسسات ${join(miss)}. أدخلها من الصورة.`,1);
   else if(c&&!c.ok)say('قُرئت الأرقام لكنها لا تطابق المتوسط أو السبريد (Spread) على الشاشة. راجعها مع الصورة.',1);
@@ -759,7 +793,7 @@ addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.rem
 addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');take(e.dataTransfer.files[0])});
 
 if(/; wv\)/.test(navigator.userAgent)&&!window.claude)$('wv').hidden=false;
-render();
+render();clock();
 if(window.claude?.use){
  claude.use('sample').then(s=>ask=s);
  (async()=>{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=d&&u&&await u.id();if(!id)return;
